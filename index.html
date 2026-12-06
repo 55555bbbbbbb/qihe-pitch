@@ -156,6 +156,15 @@ h2{font-size:60px;line-height:1.25;}
 .close-line{font-family:'Noto Serif TC',Georgia,serif;font-size:40px;line-height:1.5;color:#FAFBFC;margin-top:64px;}
 .close-meta{font-size:28px;color:#FAFBFC;margin-top:48px;}
 
+/* library */
+.lib-left{flex:1;display:flex;flex-direction:column;gap:20px;}
+.lib-right{flex:1;display:flex;flex-direction:column;gap:24px;}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.chip{background:#EEF0F3;border-radius:12px;padding:18px 22px;font-size:24px;line-height:1.5;color:#4B5260;}
+.chip b{display:block;font-size:28px;color:#1E3A6E;}
+.src{display:flex;gap:24px;align-items:flex-start;}
+.row-title2{font-size:28px;font-weight:700;line-height:1.4;color:#1F2329;}
+
 </style></head><body>
 <div id="stage">
 <section id="cover" class="dark cover" data-transition="fade">
@@ -224,8 +233,36 @@ h2{font-size:60px;line-height:1.25;}
 <aside>（40 秒）產品長這樣。開完會，AI 把雙方共識轉成條款草稿。每家公司先設好自己的底線，AI 逐條標出風險等級。接著做事前預測，例如預測到颱風季有漏水風險，就自動補上修繕條款。最後畫面只留下需要你決定的事，這張示意圖裡只剩兩件。AI 給選擇，做決定的一定是人，而且要讓做決定的人很輕鬆。</aside>
 </section>
 
+<section id="library">
+<p class="eyebrow">04・條款庫</p>
+<h2>條款庫怎麼來：先有骨架，再填條款</h2>
+<div class="content split">
+<div class="lib-left">
+<p class="side-label">一份合約的骨架</p>
+<div class="chips">
+<p class="chip"><b>誰跟誰</b>當事人、定義</p>
+<p class="chip"><b>做什麼</b>範圍、交付、驗收</p>
+<p class="chip"><b>錢</b>價金、付款時程</p>
+<p class="chip"><b>多久</b>期間、續約、終止</p>
+<p class="chip"><b>東西歸誰</b>智財、保密、個資</p>
+<p class="chip"><b>出事怎麼算</b>違約、賠償上限</p>
+<p class="chip"><b>吵架去哪</b>管轄、仲裁</p>
+<p class="chip"><b>收尾</b>修改方式、簽署</p>
+</div>
+</div>
+<div class="lib-right">
+<p class="side-label">條款從哪裡來</p>
+<div class="src"><p class="num">1</p><div><p class="row-title2">政府公開範本</p><p class="row-desc">例如內政部的住宅租賃契約範本，先把基本盤補齊</p></div></div>
+<div class="src"><p class="num">2</p><div><p class="row-title2">屋瓦的實際合約</p><p class="row-desc">經同意、去識別化後，學真實場景怎麼寫</p></div></div>
+<div class="src"><p class="num">3</p><div><p class="row-title2">律師與公會共創</p><p class="row-desc">補上罕見情況和應對寫法，被使用就分潤</p></div></div>
+<div class="src"><p class="num">4</p><div><p class="row-title2">公開判決書</p><p class="row-desc">反推哪些條款最常鬧上法院，標成高風險</p></div></div>
+</div>
+</div>
+<aside>（25 秒）條款庫一開始怎麼來？先有骨架：每份合約都離不開誰跟誰、做什麼、錢、多久、東西歸誰、出事怎麼算、吵架去哪、收尾這八塊。條款則有四個來源：政府公開範本補基本盤、屋瓦經同意去識別化的實際合約、律師和公會共創的罕見案例，以及公開判決書，反推哪些條款最常出事。</aside>
+</section>
+
 <section id="arch" class="dark">
-<p class="eyebrow">04・技術架構</p>
+<p class="eyebrow">05・技術架構</p>
 <h2>每簽一次，條款就更準一次</h2>
 <div class="content">
 <svg width="1664" height="540" viewBox="0 0 1664 540" xmlns="http://www.w3.org/2000/svg" aria-label="循環圖：會議紀錄、條款庫、事前預測、審查、簽署執行、履約追蹤，履約結果再回饋給條款庫">
@@ -274,7 +311,7 @@ h2{font-size:60px;line-height:1.25;}
 </section>
 
 <section id="market">
-<p class="eyebrow">05・市場估算</p>
+<p class="eyebrow">06・市場估算</p>
 <h2>從租賃業切入，再擴到所有公司</h2>
 <div class="content">
 <div class="funnel">
@@ -288,7 +325,7 @@ h2{font-size:60px;line-height:1.25;}
 </section>
 
 <section id="ecosystem">
-<p class="eyebrow">06・合作生態系</p>
+<p class="eyebrow">07・合作生態系</p>
 <h2>用的人越多，條款越準</h2>
 <div class="content eco">
 <svg class="eco-svg" width="600" height="600" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-label="三層同心圓：中心是屋瓦，中間是共創夥伴，外圈是所有簽約單位">
@@ -311,7 +348,7 @@ h2{font-size:60px;line-height:1.25;}
 </section>
 
 <section id="synergy">
-<p class="eyebrow">07・專案連動</p>
+<p class="eyebrow">08・專案連動</p>
 <h2>可以一起串起來的專案</h2>
 <p class="lead">這些場景背後都需要合約，契合可以直接接上</p>
 <div class="content">
@@ -325,7 +362,7 @@ h2{font-size:60px;line-height:1.25;}
 </section>
 
 <section id="credit">
-<p class="eyebrow">08・未來發展</p>
+<p class="eyebrow">09・未來發展</p>
 <h2>履約信用：把信任的半徑放大</h2>
 <div class="content">
 <svg width="1664" height="340" viewBox="0 0 1664 340" xmlns="http://www.w3.org/2000/svg" aria-label="信任的半徑：從約 150 人的熟人圈，到靠法律與合約的陌生人，再到靠履約信用的全世界">
@@ -359,7 +396,7 @@ h2{font-size:60px;line-height:1.25;}
 </section>
 
 <section id="bizmodel">
-<p class="eyebrow">09・商業模式</p>
+<p class="eyebrow">10・商業模式</p>
 <h2>先當工具，再當平台</h2>
 <p class="lead">從「這份約怎麼簽」，走到「該跟誰合作」</p>
 <div class="content">
@@ -376,7 +413,7 @@ h2{font-size:60px;line-height:1.25;}
 </section>
 
 <section id="roadmap" class="dark">
-<p class="eyebrow">10・短中長期規劃</p>
+<p class="eyebrow">11・短中長期規劃</p>
 <h2>從幫你審約，到合約自己執行</h2>
 <div class="content">
 <div class="stages">
@@ -391,7 +428,7 @@ h2{font-size:60px;line-height:1.25;}
 </section>
 
 <section id="risk">
-<p class="eyebrow">11・風險與可行性</p>
+<p class="eyebrow">12・風險與可行性</p>
 <h2>風險與需要的資源</h2>
 <div class="content">
 <table class="risk-table">
