@@ -165,6 +165,10 @@ h2{font-size:60px;line-height:1.25;}
 .src{display:flex;gap:24px;align-items:flex-start;}
 .row-title2{font-size:28px;font-weight:700;line-height:1.4;color:#1F2329;}
 .fc-note{margin-top:16px;font-size:22px;line-height:1.5;color:#4B5260;}
+.ask-wide{flex:2;}
+.budget{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 28px;margin-top:14px;}
+.bud{font-size:24px;line-height:1.4;color:#4B5260;}
+.bud b{display:block;font-size:30px;color:#1F2329;}
 
 </style></head><body>
 <div id="stage">
@@ -457,16 +461,25 @@ h2{font-size:60px;line-height:1.25;}
 <div class="content">
 <table class="risk-table">
 <tr><th>風險</th><th>因應方式</th></tr>
-<tr><td class="q">AI 審錯，誰負責？</td><td>AI 只標風險，最後一定由人決定；高風險條款送律師</td></tr>
-<tr><td class="q">合約機密會外流？</td><td>加密儲存、權限分級；跨公司只用去識別化的統計，不分享原始合約</td></tr>
-<tr><td class="q">法規允許嗎？</td><td>上線前先確認非律師服務的法律界線</td></tr>
-<tr><td class="q">一開始資料不夠？</td><td>先做條款重複度高的租賃業，再由合作夥伴補特殊案例</td></tr>
+<tr><td class="q">員工不想換工具</td><td>不改變原本習慣：從會議紀錄直接接手，最後仍輸出 Word / PDF</td></tr>
+<tr><td class="q">AI 提醒太多，大家直接忽略</td><td>每份只列最重要 3 項；使用者回報「有沒有用」，沒用的提醒自動關掉</td></tr>
+<tr><td class="q">對方公司沒在用這套系統</td><td>單方使用就能審約，對方收到的就是一般合約檔</td></tr>
+<tr><td class="q">大公司也推出 AI 審約</td><td>模型誰都能用，我們累積的是條款庫和履約結果資料</td></tr>
 </table>
 <div class="asks">
-<div class="ask"><p class="ask-title">100 萬・3 個月怎麼用</p><p class="ask-desc">開發與模型 [__ 萬]｜法遵與律師審閱 [__ 萬]｜屋瓦試點與資料整理 [__ 萬]</p></div>
+<div class="ask ask-wide"><p class="ask-title">100 萬・3 個月怎麼用（估算）</p>
+<div class="budget">
+<p class="bud"><b>45 萬</b>工程人力 2 人 × 3 個月</p>
+<p class="bud"><b>15 萬</b>律師審閱與法遵意見</p>
+<p class="bud"><b>10 萬</b>屋瓦試點、資料去識別化</p>
+<p class="bud"><b>8 萬</b>AI 模型 API 與雲端</p>
+<p class="bud"><b>7 萬</b>介面設計與工具訂閱</p>
+<p class="bud"><b>15 萬</b>預備金</p>
+</div></div>
+<div class="ask"><p class="ask-title">3 個月後交出</p><p class="ask-desc">屋瓦 30 份真實合約跑完整流程<br>審約時間和原本做法比較<br>使用者回饋與下一階段計畫</p></div>
 </div>
 </div>
-<aside>（20 秒）風險我想了四個。AI 審錯：AI 只標風險，做決定的是人，高風險條款送律師。機密外流：加密、權限分級，跨公司只用去識別化的統計。法規：上線前跟法遵確認非律師能做到哪一步。資料不夠：先從條款重複度高的租賃業起步。需要的資源是 100 萬、3 個月，用在開發、法遵審閱和屋瓦試點。</aside>
+<aside>（25 秒）風險我挑四個最實際的。員工不想換工具，所以系統直接接會議紀錄，最後還是輸出 Word。AI 提醒太多會被忽略，所以每份只列最重要三項，沒用的提醒會自動關掉。對方公司沒在用，也沒關係，單方就能用。大公司也做 AI 審約，但模型誰都能用，我們的價值在條款庫和履約資料。100 萬、3 個月，大部分用在兩位工程師，其次是律師審閱和屋瓦試點。3 個月後交出 30 份真實合約的完整流程，以及審約時間的前後比較。</aside>
 </section>
 
 <section id="closing" class="brand closing">
