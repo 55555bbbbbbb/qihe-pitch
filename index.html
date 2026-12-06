@@ -169,6 +169,16 @@ h2{font-size:60px;line-height:1.25;}
 .budget{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 28px;margin-top:14px;}
 .bud{font-size:24px;line-height:1.4;color:#4B5260;}
 .bud b{display:block;font-size:30px;color:#1F2329;}
+.cmp-table{width:100%;border-collapse:collapse;table-layout:fixed;}
+.cmp-table th{font-size:28px;font-weight:700;color:#1F2329;text-align:left;padding:14px 20px;border-bottom:3px solid #1F2329;vertical-align:bottom;}
+.cmp-table th:first-child{width:240px;}
+.cmp-sub{display:block;font-size:22px;font-weight:400;color:#4B5260;margin-top:4px;}
+.cmp-table td{font-size:26px;line-height:1.5;color:#4B5260;padding:18px 20px;border-bottom:1px solid #D6DAE1;vertical-align:top;}
+.cmp-table td.q{font-weight:700;color:#1F2329;}
+.cmp-table th.us{background:#1E3A6E;color:#FAFBFC;border-radius:12px 12px 0 0;border-bottom-color:#1E3A6E;}
+.cmp-table td.us{background:#DCE7F7;color:#1E3A6E;font-weight:700;}
+.cmp-note{margin-top:32px;font-size:28px;font-weight:700;line-height:1.5;color:#1F2329;}
+.cmp-note span{font-size:22px;font-weight:400;color:#4B5260;}
 
 </style></head><body>
 <div id="stage">
@@ -198,7 +208,7 @@ h2{font-size:60px;line-height:1.25;}
 <div class="quote-card"><p class="quote-text">每談一次，條款就要改一次</p><p class="quote-src">誰負責、什麼時候付款、出事怎麼賠</p></div>
 </div>
 </div>
-<aside>（30 秒）合作越多，合約越痛。第一，每次合作條件都不同，範本改到最後跟重寫差不多。第二，條文全靠人眼核對，版本一多，誰改了哪一條、誰簽了沒，很難追。第三，漏一個字就出事，就像《威尼斯商人》，一句「只准割肉、不准流血」就讓整份契約翻盤。以屋瓦為例：幾百間房背後是修繕、清潔、場地一堆廠商，每家條件都不同，每談一次條款就要改一次。</aside>
+<aside>（30 秒）合作越多，合約越麻煩。第一，每次合作條件都不同，範本改到最後跟重寫差不多。第二，條款全靠人工核對，版本一多，誰改了哪一條、誰簽了沒，很難追。第三，漏一個字就可能出大事，就像《威尼斯商人》，契約寫了可以割一磅肉，卻沒寫能不能流血，整份契約就翻盤了。以屋瓦為例：幾百間房背後是修繕、清潔、場地一堆廠商，每家條件都不同，每談一次條款就要改一次。</aside>
 </section>
 
 <section id="essence" class="brand">
@@ -212,7 +222,7 @@ h2{font-size:60px;line-height:1.25;}
 <p class="verdict">這兩件事做好，簽約就能又快又安心</p>
 <p class="foot">參考：Oliver Hart 不完全契約理論（2016 諾貝爾經濟學獎），合約不可能寫完所有情況</p>
 </div>
-<aside>（35 秒）講產品之前，我想先問：合約到底在做什麼？我覺得合約其實在解決兩件事。第一是對未來的不確定。經濟學家 Hart 說，合約永遠寫不完所有情況，所以我用 AI 做「事前預測」：簽約前先假設這次合作一年後失敗了，倒推最可能的原因，提前寫進條款。第二是對人的不信任，所以每次合作都留下履約紀錄，累積成信用。這兩件事做好，簽約就能又快又安心。</aside>
+<aside>（35 秒）講產品之前，我想先問：合約到底在做什麼？我覺得合約其實在解決兩件事。第一是對未來的不確定。經濟學家 Hart 說，合約永遠寫不完所有情況，所以我用 AI 做「事前預測」：簽約前先讓 AI 扮演合作的各方，推演可能出問題的地方，提前寫進條款。第二是對人的不信任，所以每次合作都留下履約紀錄，累積成信用。這兩件事做好，簽約就能又快又安心。</aside>
 </section>
 
 <section id="product">
@@ -303,8 +313,24 @@ h2{font-size:60px;line-height:1.25;}
 <aside>（30 秒）市場我用家數乘上假設年費來估。TAM 是全台所有需要簽約的公司，大約 81 萬家，以月費 3,000 元估算，一年約 293 億。SAM 先鎖定物件多、合作廠商多的租賃相關不動產業者，約 1.48 萬家，一年約 5.3 億。SOM 是三年內拿下全台 2,254 家包租代管業者的一成，約 225 家，一年約 810 萬。先在租賃業把條款庫養起來，再往外擴。</aside>
 </section>
 
+<section id="compete">
+<p class="eyebrow">07・競品比較</p>
+<h2>別人從合約開始，我們從會議開始</h2>
+<div class="content">
+<table class="cmp-table">
+<tr><th></th><th>國際合約平台<span class="cmp-sub">Ironclad、Spellbook、Juro</span></th><th>台灣法律 AI<span class="cmp-sub">Lawsnote、合約金、律果</span></th><th class="us">這套系統</th></tr>
+<tr><td class="q">從哪裡開始</td><td>已經寫好的合約、範本</td><td>已經寫好的合約、範本</td><td class="us">會議內容直接變草稿</td></tr>
+<tr><td class="q">主要給誰用</td><td>企業法務、律師</td><td>律師、企業法務</td><td class="us">沒有法務部的中小企業</td></tr>
+<tr><td class="q">怎麼判斷風險</td><td>公司自訂的審約準則</td><td>法規、判決、公司過去的合約</td><td class="us">公司底線＋推演未來情境</td></tr>
+<tr><td class="q">簽完之後</td><td>公司內部追蹤到期與義務</td><td>公司內部追蹤；可查對方訴訟紀錄</td><td class="us">跨公司累積履約信用</td></tr>
+</table>
+<p class="cmp-note">功能差異遲早會被追上，真正難複製的是一份份累積下來的履約資料。<br><span>依各家官網資料整理（2026 年 12 月）；律果另有按份計價的中小企業方案。</span></p>
+</div>
+<aside>（25 秒）市面上已經有不少 AI 合約工具，國外像 Ironclad、Spellbook，台灣有 Lawsnote、合約金。它們大多從一份已經寫好的合約開始，用的人是法務和律師，判斷風險靠審約準則和判決。我們的差別有四個：從會議開始、給沒有法務部的中小企業用、會推演未來可能出的問題、簽完之後跨公司累積履約信用。但我也知道功能差異遲早會被追上，所以真正要守住的是履約資料，這是越早開始累積越難被複製的東西。</aside>
+</section>
+
 <section id="ecosystem">
-<p class="eyebrow">07・合作生態系</p>
+<p class="eyebrow">08・合作生態系</p>
 <h2>以屋瓦為起點，逐步往外擴</h2>
 <div class="content eco">
 <svg class="eco-svg" width="600" height="600" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-label="三層同心圓：中心是屋瓦，中間是共創夥伴，外圈是所有簽約單位">
@@ -319,15 +345,15 @@ h2{font-size:60px;line-height:1.25;}
 </svg>
 <div class="eco-list">
 <div class="eco-item core"><h3 class="eco-title">核心：屋瓦</h3><p class="eco-desc">數百間房背後的修繕、清潔、場地廠商合約，作為第一個試點</p></div>
-<div class="eco-item"><h3 class="eco-title">共創夥伴</h3><p class="eco-desc">律師、公會、保險、金流、電子簽章業者提供條款與案例，依使用次數分潤</p></div>
+<div class="eco-item"><h3 class="eco-title">共創夥伴</h3><p class="eco-desc">律師、公會、保險、金流、電子簽章業者授權條款範本與案例，依使用次數付授權費</p></div>
 <div class="eco-item"><h3 class="eco-title">所有簽約單位</h3><p class="eco-desc">一般使用者，履約結果回饋成訓練資料</p></div>
 </div>
 </div>
-<aside>（25 秒）生態系分三圈。最裡面是屋瓦，幾百間房子背後的修繕、清潔、場地廠商合約，第一個場景就在這裡。中間是共創夥伴：律師、公會、保險、金流、電子簽章，他們貢獻條款和罕見案例，條款每被使用一次就分潤。最外圈是所有簽約單位，用就好，每份合約的履約結果都會回流成訓練資料。用的人越多，條款越準。</aside>
+<aside>（25 秒）生態系分三圈。最裡面是屋瓦，幾百間房子背後的修繕、清潔、場地廠商合約，第一個場景就在這裡。中間是共創夥伴：律師、公會、保險、金流、電子簽章，他們授權條款範本和罕見案例，條款每被使用一次就付授權費。最外圈是所有簽約單位，用就好，每份合約的履約結果都會回流成訓練資料。用的人越多，條款越準。</aside>
 </section>
 
 <section id="credit">
-<p class="eyebrow">08・未來發展</p>
+<p class="eyebrow">09・未來發展</p>
 <h2>履約信用：擴大可以信任的範圍</h2>
 <div class="content">
 <svg width="1664" height="340" viewBox="0 0 1664 340" xmlns="http://www.w3.org/2000/svg" aria-label="信任的半徑：從約 150 人的熟人圈，到靠法律與合約的陌生人，再到靠履約信用的全世界">
@@ -357,16 +383,16 @@ h2{font-size:60px;line-height:1.25;}
 <div class="card3"><p class="card3-title">信用分數的設計原則</p><p class="card3-desc">只記履約紀錄，不記私生活；分數屬於個人、可帶走；分情境計算；舊紀錄會淡化；可以申訴</p></div>
 </div>
 </div>
-<aside>（35 秒）這是我覺得最值得做大的部分：履約信用。人腦大概只能維持 150 個人左右的信任關係，叫鄧巴數。超過這個範圍，人類靠法律和合約跟陌生人做生意。履約信用是下一步：每次合作都留下紀錄，就像重複賽局，每一次都是「下次還會見面」，背叛的代價變高。信用好的一方，簽約更快、保證金更低，最後甚至不用簽。但我們不想做成《黑鏡》那種互相打分數的社會，所以有幾個設計原則：只記履約紀錄、不記私生活；分數屬於個人、可以帶走；分情境計算；舊紀錄會淡化；可以申訴。</aside>
+<aside>（35 秒）這是我覺得最值得做大的部分：履約信用。人腦大概只能維持 150 個人左右的信任關係，叫鄧巴數。超過這個範圍，人類靠法律和合約跟陌生人做生意。履約信用是下一步：每次合作都留下紀錄，就像重複賽局，每一次都是「下次還會見面」，背叛的代價變高。信用好的一方，簽約更快、保證金更低、條件更寬鬆。但我們不想做成《黑鏡》那種互相打分數的社會，所以有幾個設計原則：只記履約紀錄、不記私生活；分數屬於個人、可以帶走；分情境計算；舊紀錄會淡化；可以申訴。</aside>
 </section>
 
 <section id="bizmodel">
-<p class="eyebrow">09・商業模式</p>
+<p class="eyebrow">10・商業模式</p>
 <h2>先當工具，再當平台</h2>
 <p class="lead">分三階段，逐步擴大服務範圍</p>
 <div class="content">
 <div class="biz">
-<div class="biz-card now"><p class="biz-stage">階段一｜工具</p><h3 class="biz-title">幫你審約</h3><p class="biz-desc">包租代管、空間業者先用：起草、審查、到期提醒，單獨使用就有價值</p><p class="biz-rev">收入：月訂閱</p></div>
+<div class="biz-card now"><p class="biz-stage">階段一｜工具</p><h3 class="biz-title">幫你審約</h3><p class="biz-desc">包租代管業者先用：起草、審查、到期提醒，單獨使用就有價值</p><p class="biz-rev">收入：月訂閱</p></div>
 <svg class="biz-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
 <div class="biz-card"><p class="biz-stage">階段二｜網絡</p><h3 class="biz-title">累積信用</h3><p class="biz-desc">累積履約紀錄成為信用，並提供金流託管與履約保證</p><p class="biz-rev">收入：交易手續費、信用認證</p></div>
 <svg class="biz-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -374,11 +400,11 @@ h2{font-size:60px;line-height:1.25;}
 </div>
 <p class="principle">原則：信用排名不能付費購買；贊助內容清楚標示，不影響排序</p>
 </div>
-<aside>（30 秒）履約信用累積起來之後，這套系統就從工具變成平台。第一階段是工具：先幫包租代管和空間業者審約，一家公司自己用就有價值，不用等別人加入，收月訂閱。信用是用的人變多之後，自然長出來的第二步。第二階段是網絡：履約紀錄變成信用，再加上金流託管和履約保證，收交易手續費和認證費。第三階段是平台：依信用幫大家媒合合作，例如台北的水電行找海外的建材廠，收媒合抽成。可以有贊助曝光，但有一個原則：信用排名不能用錢買。這個平台賣的是信任，信任一旦能被收買，平台就沒有價值了。</aside>
+<aside>（30 秒）履約信用累積起來之後，這套系統就從工具變成平台。第一階段是工具：先幫包租代管業者審約，一家公司自己用就有價值，不用等別人加入，收月訂閱。信用是用的人變多之後，自然長出來的第二步。第二階段是網絡：履約紀錄變成信用，再加上金流託管和履約保證，收交易手續費和認證費。第三階段是平台：依信用幫大家媒合合作，例如台北的水電行找海外的建材廠，收媒合抽成。可以有贊助曝光，但有一個原則：信用排名不能用錢買。這個平台賣的是信任，信任一旦能被收買，平台就沒有價值了。</aside>
 </section>
 
 <section id="roadmap" class="dark">
-<p class="eyebrow">10・短中長期規劃</p>
+<p class="eyebrow">11・短中長期規劃</p>
 <h2>從審約工具到自動執行</h2>
 <div class="content">
 <div class="stages">
@@ -393,7 +419,7 @@ h2{font-size:60px;line-height:1.25;}
 </section>
 
 <section id="risk">
-<p class="eyebrow">11・風險與可行性</p>
+<p class="eyebrow">12・風險與可行性</p>
 <h2>風險與需要的資源</h2>
 <div class="content">
 <table class="risk-table">
@@ -401,7 +427,7 @@ h2{font-size:60px;line-height:1.25;}
 <tr><td class="q">員工不想換工具</td><td>不改變原本習慣：從會議紀錄直接接手，最後仍輸出 Word / PDF</td></tr>
 <tr><td class="q">AI 提醒太多，大家直接忽略</td><td>每份只列最重要 3 項；使用者回報「有沒有用」，沒用的提醒自動關掉</td></tr>
 <tr><td class="q">對方公司沒在用這套系統</td><td>單方使用就能審約，對方收到的就是一般合約檔</td></tr>
-<tr><td class="q">大公司也推出 AI 審約</td><td>模型誰都能用，我們累積的是條款庫和履約結果資料</td></tr>
+<tr><td class="q">踩到律師法的界線</td><td>系統只給條款範本和風險提示，不做個案法律意見；需要法律判斷時轉給律師</td></tr>
 </table>
 <div class="asks">
 <div class="ask ask-wide"><p class="ask-title">100 萬・3 個月怎麼用（估算）</p>
@@ -416,7 +442,7 @@ h2{font-size:60px;line-height:1.25;}
 <div class="ask"><p class="ask-title">3 個月後交出</p><p class="ask-desc">屋瓦 30 份真實合約跑完整流程<br>審約時間和原本做法比較<br>使用者回饋與下一階段計畫</p></div>
 </div>
 </div>
-<aside>（25 秒）風險我挑四個最實際的。員工不想換工具，所以系統直接接會議紀錄，最後還是輸出 Word。AI 提醒太多會被忽略，所以每份只列最重要三項，沒用的提醒會自動關掉。對方公司沒在用，也沒關係，單方就能用。大公司也做 AI 審約，但模型誰都能用，我們的價值在條款庫和履約資料。100 萬、3 個月，大部分用在兩位工程師，其次是律師審閱和屋瓦試點。3 個月後交出 30 份真實合約的完整流程，以及審約時間的前後比較。</aside>
+<aside>（25 秒）風險我挑四個最實際的。員工不想換工具，所以系統直接接會議紀錄，最後還是輸出 Word。AI 提醒太多會被忽略，所以每份只列最重要三項，沒用的提醒會自動關掉。對方公司沒在用，也沒關係，單方就能用。最後是法規：非律師不能幫人處理個案法律事務，所以系統只給範本和風險提示，真的需要法律判斷就轉給律師。100 萬、3 個月，大部分用在兩位工程師，其次是律師審閱和屋瓦試點。3 個月後交出 30 份真實合約的完整流程，以及審約時間的前後比較。</aside>
 </section>
 
 <section id="closing" class="brand closing">
@@ -485,7 +511,7 @@ h2{font-size:60px;line-height:1.25;}
 <div class="biz">
 <div class="biz-card"><p class="biz-stage">串接一</p><h3 class="biz-title">公司的數位孿生</h3><p class="biz-desc">把合作對象、承諾事項、到期日等合約資料匯入數位孿生</p></div>
 <div class="biz-card"><p class="biz-stage">串接二</p><h3 class="biz-title">派工系統</h3><p class="biz-desc">師傅接案時自動產生承攬合約，包含驗收與付款條件</p></div>
-<div class="biz-card"><p class="biz-stage">串接三</p><h3 class="biz-title">社群・行銷</h3><p class="biz-desc">透過房東、包租代管、空間業者社群推廣，取得第一批使用者</p></div>
+<div class="biz-card"><p class="biz-stage">串接三</p><h3 class="biz-title">社群・行銷</h3><p class="biz-desc">透過房東、包租代管業者的社群推廣，取得第一批使用者</p></div>
 </div>
 </div>
 <aside>（20 秒）這套系統也可以跟其他專案串起來。第一是公司的數位孿生：合約是公司關係網的那一層，跟誰合作、承諾了什麼、什麼時候到期，都能直接放進去。第二是派工系統：師傅接案時自動產生承攬合約。第三是社群行銷：用社群來推廣這套系統，先從房東和包租代管業者的社群開始。</aside>
