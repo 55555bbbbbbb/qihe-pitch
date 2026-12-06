@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>契合：AI 合約系統</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0d0f13;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none}
+#stage>section.on{display:flex}
+#stage aside{display:none}
+body.notes #stage>section.on aside{display:block;position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);color:#fff;font:24px/1.6 'Noto Sans TC',sans-serif;padding:24px 48px;z-index:9}
+#bar{position:fixed;bottom:12px;right:16px;color:#8A919E;font:14px sans-serif;z-index:10}
+section{padding:128px;box-sizing:border-box;background:#F6F7F9;color:#1F2329;font-family:'Noto Sans TC',Arial,sans-serif;display:flex;flex-direction:column;}
+section.dark{background:#15181E;color:#FAFBFC;}
+section.brand{background:#1E3A6E;color:#FAFBFC;}
+h1,h2,h3{font-family:'Noto Serif TC',Georgia,serif;margin:0;font-weight:700;}
+p{margin:0;}
+.eyebrow{font-size:24px;font-weight:700;letter-spacing:0.18em;color:#1E3A6E;margin-bottom:16px;}
+section.dark .eyebrow,section.brand .eyebrow{color:#8DB4EC;}
+h2{font-size:60px;line-height:1.25;}
+.content{flex:1;margin-top:48px;animation:rise .6s ease-out .15s both;}
+@keyframes rise{from{opacity:0;transform:translateY(24px);}}
+
+/* cover */
+.cover{justify-content:space-between;}
+.cover-title{font-size:160px;line-height:1.1;letter-spacing:0.06em;color:#FAFBFC;}
+.cover-sub{font-family:'Noto Serif TC',Georgia,serif;font-size:60px;line-height:1.3;color:#FAFBFC;margin-top:32px;}
+.cover-meta{font-size:28px;color:#C3C9D3;}
+.stamp{position:absolute;right:200px;top:330px;width:320px;height:320px;box-sizing:border-box;border:8px solid #8DB4EC;border-radius:28px;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);animation:stamp-in .6s cubic-bezier(.2,.8,.2,1) .4s both;}
+.stamp-text{font-family:'Noto Serif TC',Georgia,serif;font-size:120px;font-weight:900;line-height:1;color:#8DB4EC;width:260px;text-align:center;}
+@keyframes stamp-in{from{opacity:0;transform:rotate(-8deg) scale(1.6);}}
+
+/* pain */
+.split{display:flex;gap:80px;}
+.split-main{flex:6;display:flex;flex-direction:column;gap:40px;}
+.split-side{flex:5;display:flex;flex-direction:column;gap:24px;}
+.row{display:flex;gap:28px;align-items:flex-start;}
+.num{font-family:'Noto Serif TC',Georgia,serif;font-size:60px;font-weight:700;line-height:1;color:#1E3A6E;width:56px;flex:none;}
+.row-title{font-size:40px;font-weight:700;line-height:1.35;color:#1F2329;}
+.row-desc{font-size:24px;line-height:1.5;color:#4B5260;margin-top:8px;}
+.side-label{font-size:24px;font-weight:700;letter-spacing:0.12em;color:#4B5260;}
+.quote-card{background:#EEF0F3;border-left:8px solid #1E3A6E;border-radius:8px;padding:28px 32px;}
+.quote-text{font-family:'Noto Serif TC',Georgia,serif;font-size:28px;line-height:1.6;color:#1F2329;}
+.quote-src{font-size:24px;line-height:1.5;color:#4B5260;margin-top:12px;}
+
+/* essence */
+.gaps{display:flex;gap:48px;}
+.gap{flex:1;border:3px solid #8DB4EC;border-radius:20px;padding:40px 44px;display:flex;flex-direction:column;gap:16px;}
+.gap-label{font-size:24px;font-weight:700;letter-spacing:0.15em;color:#8DB4EC;}
+.gap-title{font-size:40px;line-height:1.3;color:#FAFBFC;}
+.gap-fix{font-size:28px;line-height:1.6;color:#FAFBFC;}
+.verdict{font-family:'Noto Serif TC',Georgia,serif;font-size:40px;line-height:1.4;color:#FAFBFC;margin-top:48px;}
+.foot{font-size:24px;line-height:1.5;color:#C9D6EC;margin-top:24px;}
+
+/* product */
+.steps{flex:5;display:flex;flex-direction:column;gap:36px;justify-content:center;}
+.step{display:flex;gap:24px;align-items:flex-start;}
+.step-num{width:56px;height:56px;border-radius:50%;background:#1E3A6E;color:#FAFBFC;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;}
+.step-title{font-size:28px;font-weight:700;line-height:1.5;color:#1F2329;}
+.step-desc{font-size:24px;line-height:1.5;color:#4B5260;margin-top:4px;}
+.mock{flex:6;background:#FCFCFD;border:2px solid #D6DAE1;border-radius:20px;padding:32px 40px;display:flex;flex-direction:column;}
+.mock-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:2px solid #E4E7EC;}
+.mock-title{font-size:28px;font-weight:700;color:#1F2329;}
+.mock-tag{font-size:24px;color:#4B5260;}
+.clause{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:10px 0;border-bottom:1px solid #E4E7EC;}
+.clause-name{font-size:28px;color:#1F2329;}
+.pill{font-size:24px;font-weight:700;padding:8px 18px;border-radius:999px;}
+.pill.ok{background:#EEF0F3;color:#1F2329;}
+.pill.check{background:#DCE7F7;color:#1E3A6E;}
+.pill.risk{background:#1E3A6E;color:#FAFBFC;}
+.pill.ai{background:#FCFCFD;color:#1E3A6E;border:2px solid #8DB4EC;}
+.decide{margin-top:20px;background:#1E3A6E;color:#FAFBFC;border-radius:14px;padding:18px 28px;font-size:28px;font-weight:700;}
+
+/* arch */
+.tech{font-size:24px;line-height:1.5;color:#C3C9D3;margin-top:24px;}
+
+/* market */
+.funnel{display:flex;flex-direction:column;gap:20px;}
+.tier{display:flex;align-items:center;gap:40px;border-radius:16px;padding:24px 36px;box-sizing:border-box;}
+.tier.tam{width:100%;background:#EEF0F3;}
+.tier.sam{width:84%;background:#DCE7F7;}
+.tier.som{width:68%;background:#1E3A6E;}
+.tier-tag{font-family:'Noto Serif TC',Georgia,serif;font-size:40px;font-weight:700;color:#1E3A6E;width:120px;flex:none;}
+.tier-body{flex:1;}
+.tier-name{font-size:28px;font-weight:700;line-height:1.4;color:#1F2329;}
+.tier-src{font-size:24px;line-height:1.5;color:#4B5260;margin-top:4px;}
+.tier-nums{text-align:right;flex:none;}
+.tier-count{font-size:40px;font-weight:700;line-height:1.2;color:#1F2329;}
+.tier-rev{font-size:24px;line-height:1.5;color:#4B5260;}
+.tier.som .tier-tag,.tier.som .tier-name,.tier.som .tier-count{color:#FAFBFC;}
+.tier.som .tier-src,.tier.som .tier-rev{color:#C9D6EC;}
+.market-note{font-size:24px;line-height:1.5;color:#4B5260;margin-top:28px;}
+
+/* ecosystem */
+.eco{display:flex;gap:72px;align-items:center;}
+.eco-svg{flex:none;}
+.eco-list{flex:1;display:flex;flex-direction:column;gap:36px;}
+.eco-item{border-left:6px solid #D6DAE1;padding-left:28px;}
+.eco-item.core{border-left-color:#1E3A6E;}
+.eco-title{font-size:40px;line-height:1.3;color:#1F2329;}
+.eco-desc{font-size:28px;line-height:1.6;color:#4B5260;margin-top:8px;}
+
+/* synergy */
+.hub{display:grid;grid-template-columns:1fr 300px 1fr;gap:40px;align-items:center;}
+.hub-col{display:flex;flex-direction:column;gap:24px;}
+.hub-card{background:#FCFCFD;border:2px solid #D6DAE1;border-radius:16px;padding:22px 28px;display:flex;align-items:center;gap:20px;}
+.hub-text{flex:1;}
+.hub-title{font-size:28px;font-weight:700;line-height:1.4;color:#1F2329;}
+.hub-desc{font-size:24px;line-height:1.5;color:#4B5260;margin-top:4px;}
+.hub-icon{width:40px;height:40px;color:#1E3A6E;flex:none;}
+.hub-center{width:300px;height:300px;border-radius:50%;background:#1E3A6E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+.hub-name{font-family:'Noto Serif TC',Georgia,serif;font-size:60px;font-weight:900;line-height:1.2;color:#FAFBFC;}
+.hub-sub{font-size:24px;color:#FAFBFC;}
+
+/* credit */
+.cards3{display:flex;gap:32px;margin-top:32px;}
+.card3{flex:1;background:#EEF0F3;border-radius:16px;padding:28px 32px;}
+.card3-title{font-size:28px;font-weight:700;line-height:1.4;color:#1E3A6E;}
+.card3-desc{font-size:24px;line-height:1.6;color:#1F2329;margin-top:8px;}
+
+/* business model */
+.lead{font-size:28px;line-height:1.5;color:#4B5260;margin-top:16px;}
+.biz{display:flex;align-items:stretch;gap:24px;}
+.biz-card{flex:1;background:#FCFCFD;border:2px solid #D6DAE1;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px;}
+.biz-card.now{border-color:#1E3A6E;}
+.biz-stage{font-size:24px;font-weight:700;letter-spacing:0.1em;color:#1E3A6E;}
+.biz-title{font-size:40px;line-height:1.3;color:#1F2329;}
+.biz-desc{font-size:24px;line-height:1.6;color:#4B5260;flex:1;}
+.biz-rev{font-size:28px;font-weight:700;line-height:1.4;color:#1E3A6E;border-top:2px solid #E4E7EC;padding-top:14px;}
+.biz-arrow{width:40px;height:40px;color:#8A919E;flex:none;align-self:center;}
+.principle{margin-top:32px;background:#1E3A6E;color:#FAFBFC;border-radius:14px;padding:20px 32px;font-size:28px;font-weight:700;line-height:1.5;}
+
+/* roadmap */
+.stages{display:flex;gap:40px;}
+.stage{flex:1;border-top:6px solid #3A4150;padding-top:32px;display:flex;flex-direction:column;gap:14px;}
+.stage.now{border-top-color:#8DB4EC;}
+.stage-time{font-size:24px;font-weight:700;letter-spacing:0.08em;color:#8DB4EC;}
+.stage-title{font-size:40px;line-height:1.3;color:#FAFBFC;}
+.stage-desc{font-size:24px;line-height:1.6;color:#C3C9D3;}
+.road-note{font-family:'Noto Serif TC',Georgia,serif;font-size:28px;line-height:1.5;color:#FAFBFC;margin-top:56px;}
+
+/* risk */
+.risk-table{width:100%;border-collapse:collapse;}
+.risk-table th{font-size:24px;font-weight:700;color:#4B5260;text-align:left;padding:12px 16px;border-bottom:3px solid #1F2329;}
+.risk-table td{font-size:28px;line-height:1.5;color:#1F2329;padding:14px 16px;border-bottom:1px solid #D6DAE1;vertical-align:top;}
+.risk-table td.q{font-weight:700;width:420px;}
+.asks{display:flex;gap:40px;margin-top:40px;}
+.ask{flex:1;background:#EEF0F3;border-radius:16px;padding:28px 32px;}
+.ask-title{font-size:28px;font-weight:700;color:#1E3A6E;}
+.ask-desc{font-size:24px;line-height:1.6;color:#1F2329;margin-top:8px;}
+
+/* closing */
+.closing{justify-content:center;}
+.close-quote{font-size:60px;line-height:1.4;color:#FAFBFC;}
+.close-src{font-size:24px;color:#C9D6EC;margin-top:20px;}
+.close-line{font-family:'Noto Serif TC',Georgia,serif;font-size:40px;line-height:1.5;color:#FAFBFC;margin-top:64px;}
+.close-meta{font-size:28px;color:#FAFBFC;margin-top:48px;}
+
+</style></head><body>
+<div id="stage">
+<section id="cover" class="dark cover" data-transition="fade">
+<div>
+<p class="eyebrow">AI 種子計畫 C2・專案提案</p>
+<h1 class="cover-title">契合</h1>
+<p class="cover-sub">開完會，合約就簽好了</p>
+</div>
+<p class="cover-meta">周伯恩｜2026.12.06</p>
+<div class="stamp"><p class="stamp-text">契合</p></div>
+<aside>（5 秒）大家好，我是周伯恩。我的提案叫「契合」：契約的契、合作的合。一句話：開完會，合約就簽好了。</aside>
+</section>
+
+<section id="pain">
+<p class="eyebrow">01・痛點</p>
+<h2>合作越多，合約越痛</h2>
+<div class="content split">
+<div class="split-main">
+<div class="row"><p class="num">1</p><div><p class="row-title">每份約都要重寫一次</p><p class="row-desc">每次合作條件都不同，範本改到最後跟重寫差不多</p></div></div>
+<div class="row"><p class="num">2</p><div><p class="row-title">每一條都靠人眼核對</p><p class="row-desc">版本一多，誰改了哪一條、誰簽了沒，很難追</p></div></div>
+<div class="row"><p class="num">3</p><div><p class="row-title">漏一個字，就是一磅肉</p><p class="row-desc">《威尼斯商人》裡，一句「只准割肉、不准流血」就讓整份契約翻盤</p></div></div>
+</div>
+<div class="split-side">
+<p class="side-label">以房屋租賃為例</p>
+<div class="quote-card"><p class="quote-text">一間房，就有好幾份約</p><p class="quote-src">房東委託、房客租約、修繕與清潔廠商</p></div>
+<div class="quote-card"><p class="quote-text">房子越多，要追的條款就越多</p><p class="quote-src">誰快到期、誰欠款、修繕責任寫清楚了沒</p></div>
+</div>
+</div>
+<aside>（30 秒）合作越多，合約越痛。第一，每次合作條件都不同，範本改到最後跟重寫差不多。第二，條文全靠人眼核對，版本一多，誰改了哪一條、誰簽了沒，很難追。第三，漏一個字就出事，就像《威尼斯商人》，一句「只准割肉、不准流血」就讓整份契約翻盤。以房屋租賃為例：一間房就有房東委託、房客租約、修繕清潔廠商好幾份約，房子越多，要追的條款就越多。</aside>
+</section>
+
+<section id="essence" class="brand">
+<p class="eyebrow">02・本質</p>
+<h2>合約，只在補兩個缺口</h2>
+<div class="content">
+<div class="gaps">
+<div class="gap"><p class="gap-label">缺口一</p><h3 class="gap-title">對未來的不確定</h3><p class="gap-fix">補法：AI 預測。簽約前先做「事前驗屍」，假設合作失敗，倒推最可能的原因，提前寫進條款。</p></div>
+<div class="gap"><p class="gap-label">缺口二</p><h3 class="gap-title">對人的不信任</h3><p class="gap-fix">補法：履約信用。每次合作都留下紀錄，讓陌生人之間的一次性交易，也像「下次還會見面」。</p></div>
+</div>
+<p class="verdict">兩個缺口都補上，合約就從「防止你害我」，變成「讓我們一起做事」。</p>
+<p class="foot">理論基礎：Oliver Hart 的不完全契約理論（2016 年諾貝爾經濟學獎）：合約永遠寫不完所有情況</p>
+</div>
+<aside>（35 秒）講產品之前，我想先問：合約到底在做什麼？我的答案是，合約只在補兩個缺口。第一是對未來的不確定。經濟學家 Hart 說，合約永遠寫不完所有情況，所以我用 AI 預測做「事前驗屍」：簽約前先假設這次合作一年後失敗了，倒推最可能的原因，提前寫進條款。第二是對人的不信任，所以每次合作都留下履約紀錄，累積成信用。兩個缺口都補上，合約就從「防止你害我」，變成「讓我們一起做事」。</aside>
+</section>
+
+<section id="product">
+<p class="eyebrow">03・產品</p>
+<h2>開完會，合約就出來了</h2>
+<div class="content split">
+<div class="steps">
+<div class="step"><p class="step-num">1</p><div><p class="step-title">會議結束，AI 整理雙方共識</p><p class="step-desc">會議紀錄自動轉成條款草稿</p></div></div>
+<div class="step"><p class="step-num">2</p><div><p class="step-title">依公司底線，逐條標出風險</p><p class="step-desc">先設好底線，例如「賠償不得無上限」</p></div></div>
+<div class="step"><p class="step-num">3</p><div><p class="step-title">事前驗屍，補上預防條款</p><p class="step-desc">AI 預測這次合作最可能怎麼出事</p></div></div>
+<div class="step"><p class="step-num">4</p><div><p class="step-title">只留下需要你決定的事</p><p class="step-desc">AI 給選擇，最後由人決定</p></div></div>
+</div>
+<div class="mock">
+<div class="mock-head"><p class="mock-title">場地合作合約 v3（草稿）</p><p class="mock-tag">示意畫面</p></div>
+<div class="clause"><p class="clause-name">付款條件</p><p class="pill ok">OK・符合底線</p></div>
+<div class="clause"><p class="clause-name">責任上限</p><p class="pill check">需確認・對方要求無上限</p></div>
+<div class="clause"><p class="clause-name">提前終止</p><p class="pill risk">高風險・對方可 7 天內終止</p></div>
+<div class="clause"><p class="clause-name">修繕責任</p><p class="pill ai">AI 新增・預測颱風季漏水</p></div>
+<div class="clause"><p class="clause-name">智慧財產權</p><p class="pill ok">OK・符合底線</p></div>
+<p class="decide">需要你決定：2 件（責任上限、提前終止）</p>
+</div>
+</div>
+<aside>（40 秒）產品長這樣。開完會，AI 把雙方共識轉成條款草稿。每家公司先設好自己的底線，AI 逐條標出風險等級。接著做事前驗屍，例如預測到颱風季有漏水風險，就自動補上修繕條款。最後畫面只留下需要你決定的事，這張示意圖裡只剩兩件。AI 給選擇，做決定的一定是人，而且要讓做決定的人很輕鬆。</aside>
+</section>
+
+<section id="arch" class="dark">
+<p class="eyebrow">04・技術架構</p>
+<h2>每簽一次，條款就更準一次</h2>
+<div class="content">
+<svg width="1664" height="540" viewBox="0 0 1664 540" xmlns="http://www.w3.org/2000/svg" aria-label="循環圖：會議紀錄、條款庫、事前驗屍、審查、簽署執行、履約追蹤，履約結果再回饋給條款庫">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C3C9D3"/></marker>
+<marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8DB4EC"/></marker>
+</defs>
+<g fill="#1F2430" stroke-width="3">
+<rect x="32" y="0" width="400" height="130" rx="20" stroke="#3A4150"/>
+<rect x="632" y="0" width="400" height="130" rx="20" stroke="#8DB4EC"/>
+<rect x="1232" y="0" width="400" height="130" rx="20" stroke="#8DB4EC"/>
+<rect x="1232" y="410" width="400" height="130" rx="20" stroke="#3A4150"/>
+<rect x="632" y="410" width="400" height="130" rx="20" stroke="#3A4150"/>
+<rect x="32" y="410" width="400" height="130" rx="20" stroke="#3A4150"/>
+</g>
+<g stroke="#C3C9D3" stroke-width="4" fill="none">
+<path d="M440,65 L622,65" marker-end="url(#ah)"/>
+<path d="M1040,65 L1222,65" marker-end="url(#ah)"/>
+<path d="M1432,138 L1432,400" marker-end="url(#ah)"/>
+<path d="M1224,475 L1042,475" marker-end="url(#ah)"/>
+<path d="M624,475 L442,475" marker-end="url(#ah)"/>
+</g>
+<path d="M330,402 Q430,230 700,140" stroke="#8DB4EC" stroke-width="4" stroke-dasharray="14 10" fill="none" marker-end="url(#ah2)"/>
+<g font-family="Noto Sans TC, Arial, sans-serif" text-anchor="middle">
+<text x="232" y="60" font-size="40" font-weight="700" fill="#FAFBFC">會議紀錄</text>
+<text x="232" y="104" font-size="24" fill="#C3C9D3">共識自動整理成條款</text>
+<text x="832" y="60" font-size="40" font-weight="700" fill="#FAFBFC">條款庫</text>
+<text x="832" y="104" font-size="24" fill="#C3C9D3">律師、公會一起寫</text>
+<text x="1432" y="60" font-size="40" font-weight="700" fill="#FAFBFC">事前驗屍</text>
+<text x="1432" y="104" font-size="24" fill="#C3C9D3">AI 預測可能怎麼出事</text>
+<text x="1432" y="470" font-size="40" font-weight="700" fill="#FAFBFC">審查</text>
+<text x="1432" y="514" font-size="24" fill="#C3C9D3">標出風險，再由人決定</text>
+<text x="832" y="470" font-size="40" font-weight="700" fill="#FAFBFC">簽署・執行</text>
+<text x="832" y="514" font-size="24" fill="#C3C9D3">串接電子簽章與金流</text>
+<text x="232" y="470" font-size="40" font-weight="700" fill="#FAFBFC">履約追蹤</text>
+<text x="232" y="514" font-size="24" fill="#C3C9D3">順利或糾紛都記錄</text>
+</g>
+<g font-family="Noto Sans TC, Arial, sans-serif" text-anchor="start">
+<text x="560" y="280" font-size="28" font-weight="700" fill="#8DB4EC">結果回饋：替每一條條款打分數</text>
+<text x="560" y="322" font-size="24" fill="#C3C9D3">履約資料回流，條款越用越準</text>
+</g>
+</svg>
+<p class="tech">技術組成：大型語言模型＋條款資料庫＋預測模型｜聯邦學習：各家合約不出公司，也能一起訓練</p>
+</div>
+<aside>（20 秒）技術上它是一個循環：會議紀錄、條款庫、事前驗屍、審查、簽署執行、履約追蹤。關鍵是這條回饋線：每份合約的結局，順利還是糾紛，都會回頭替條款打分數，所以每簽一次，條款就更準一次。資料保密用聯邦學習，各家合約不出公司也能一起訓練，這也是我正在做的研究題目。</aside>
+</section>
+
+<section id="market">
+<p class="eyebrow">05・市場估算</p>
+<h2>從租賃業切入，再擴到所有公司</h2>
+<div class="content">
+<div class="funnel">
+<div class="tier tam"><p class="tier-tag">TAM</p><div class="tier-body"><p class="tier-name">所有需要簽約的公司</p><p class="tier-src">全台公司登記現有家數（經濟部，2026 年 9 月）</p></div><div class="tier-nums"><p class="tier-count">81.4 萬家</p><p class="tier-rev">年 293 億元</p></div></div>
+<div class="tier sam"><p class="tier-tag">SAM</p><div class="tier-body"><p class="tier-name">有做租賃業務的不動產業者</p><p class="tier-src">合約量大、條款重複度高（內政部調查，2023 年底）</p></div><div class="tier-nums"><p class="tier-count">1.48 萬家</p><p class="tier-rev">年 5.3 億元</p></div></div>
+<div class="tier som"><p class="tier-tag">SOM</p><div class="tier-body"><p class="tier-name">3 年內：包租代管業者的 10%</p><p class="tier-src">全台租賃住宅服務業 2,254 家（2025 年底）</p></div><div class="tier-nums"><p class="tier-count">約 225 家</p><p class="tier-rev">年 810 萬元</p></div></div>
+</div>
+<p class="market-note">營收＝家數 × 假設年費 NT$3.6 萬（月費 3,000 元，可再調整）。共創夥伴是供給端，不算在市場規模裡。</p>
+</div>
+<aside>（30 秒）市場我用家數乘上假設年費來估。TAM 是全台所有需要簽約的公司，大約 81 萬家，以月費 3,000 元估算，一年約 293 億。SAM 先鎖定合約量最大、條款最重複的租賃相關不動產業者，約 1.48 萬家，一年約 5.3 億。SOM 是三年內拿下全台 2,254 家包租代管業者的一成，約 225 家，一年約 810 萬。先在租賃業把條款庫養起來，再往外擴。</aside>
+</section>
+
+<section id="ecosystem">
+<p class="eyebrow">06・合作生態系</p>
+<h2>用的人越多，條款越準</h2>
+<div class="content eco">
+<svg class="eco-svg" width="600" height="600" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-label="三層同心圓：中心是屋瓦，中間是共創夥伴，外圈是所有簽約單位">
+<circle cx="300" cy="300" r="295" fill="#EEF0F3" stroke="#D6DAE1" stroke-width="3"/>
+<circle cx="300" cy="300" r="195" fill="#DCE7F7" stroke="#B9CCE9" stroke-width="3"/>
+<circle cx="300" cy="300" r="95" fill="#1E3A6E"/>
+<g font-family="Noto Sans TC, Arial, sans-serif" text-anchor="middle" font-weight="700">
+<text x="300" y="62" font-size="28" fill="#1F2329">所有簽約單位</text>
+<text x="300" y="162" font-size="28" fill="#1E3A6E">共創夥伴</text>
+<text x="300" y="316" font-size="40" fill="#FAFBFC" font-family="Noto Serif TC, Georgia, serif">屋瓦</text>
+</g>
+</svg>
+<div class="eco-list">
+<div class="eco-item core"><h3 class="eco-title">核心場域：屋瓦</h3><p class="eco-desc">幾百間房子的房東、房客、廠商合約，第一個場景就在這裡</p></div>
+<div class="eco-item"><h3 class="eco-title">共創夥伴</h3><p class="eco-desc">律師、公會、保險、金流、電子簽章：貢獻條款和罕見案例，條款每被使用一次就分潤</p></div>
+<div class="eco-item"><h3 class="eco-title">所有簽約單位</h3><p class="eco-desc">用就好，不用談合作：每份合約的履約結果，都回流成訓練資料</p></div>
+</div>
+</div>
+<aside>（25 秒）生態系分三圈。最裡面是屋瓦，幾百間房子的房東、房客、廠商合約，第一個場景就在這裡。中間是共創夥伴：律師、公會、保險、金流、電子簽章，他們貢獻條款和罕見案例，條款每被使用一次就分潤。最外圈是所有簽約單位，用就好，每份合約的履約結果都會回流成訓練資料。用的人越多，條款越準。</aside>
+</section>
+
+<section id="synergy">
+<p class="eyebrow">07・專案連動</p>
+<h2>跟其他專案串起來：每個場景都需要合約</h2>
+<div class="content hub">
+<div class="hub-col">
+<div class="hub-card"><div class="hub-text"><p class="hub-title">門禁 × 金流</p><p class="hub-desc">付款完成就開門：條款自動執行</p></div><svg class="hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="hub-card"><div class="hub-text"><p class="hub-title">租地址・辦公室秘書</p><p class="hub-desc">租約與代收文件授權，每天都在簽</p></div><svg class="hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="hub-card"><div class="hub-text"><p class="hub-title">訂空間系統</p><p class="hub-desc">場地使用與損壞責任，訂位時一起生成</p></div><svg class="hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</div>
+<div class="hub-center"><p class="hub-name">契合</p><p class="hub-sub">合作的作業系統</p></div>
+<div class="hub-col">
+<div class="hub-card"><svg class="hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><div class="hub-text"><p class="hub-title">社群・行銷</p><p class="hub-desc">導流與分潤，要有合約算清楚</p></div></div>
+<div class="hub-card"><svg class="hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><div class="hub-text"><p class="hub-title">公司的數位孿生</p><p class="hub-desc">合約，是公司關係網的那一層資料</p></div></div>
+<div class="hub-card"><svg class="hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><div class="hub-text"><p class="hub-title">派工系統</p><p class="hub-desc">師傅承攬合約，加上補助申請文件</p></div></div>
+</div>
+</div>
+<aside>（20 秒）契合也能跟其他專案串起來，因為每個場景都需要合約：門禁加金流，付款就開門，就是會自己執行的合約；租地址、辦公室秘書、訂空間都有租約和場地條款；社群行銷的導流分潤、數位孿生的關係網、派工系統的師傅承攬，背後也都是合約。</aside>
+</section>
+
+<section id="credit">
+<p class="eyebrow">08・未來發展</p>
+<h2>履約信用：把信任的半徑放大</h2>
+<div class="content">
+<svg width="1664" height="340" viewBox="0 0 1664 340" xmlns="http://www.w3.org/2000/svg" aria-label="信任的半徑：從約 150 人的熟人圈，到靠法律與合約的陌生人，再到靠履約信用的全世界">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A919E"/></marker></defs>
+<circle cx="260" cy="130" r="50" fill="#D6DAE1"/>
+<circle cx="800" cy="130" r="85" fill="#DCE7F7" stroke="#B9CCE9" stroke-width="3"/>
+<circle cx="1380" cy="130" r="120" fill="#1E3A6E"/>
+<path d="M340,130 L690,130" stroke="#8A919E" stroke-width="4" fill="none" marker-end="url(#ar)"/>
+<path d="M910,130 L1240,130" stroke="#8A919E" stroke-width="4" fill="none" marker-end="url(#ar)"/>
+<g font-family="Noto Sans TC, Arial, sans-serif" text-anchor="middle" font-weight="700">
+<text x="260" y="140" font-size="28" fill="#1F2329">熟人</text>
+<text x="800" y="144" font-size="40" fill="#1E3A6E">陌生人</text>
+<text x="1380" y="144" font-size="40" fill="#FAFBFC">全世界</text>
+<text x="260" y="292" font-size="28" fill="#1F2329">記憶與人情</text>
+<text x="800" y="292" font-size="28" fill="#1F2329">法律與合約</text>
+<text x="1380" y="292" font-size="28" fill="#1E3A6E">可攜帶的履約信用</text>
+</g>
+<g font-family="Noto Sans TC, Arial, sans-serif" text-anchor="middle">
+<text x="260" y="328" font-size="24" fill="#4B5260">大約 150 人（鄧巴數）</text>
+<text x="800" y="328" font-size="24" fill="#4B5260">才能跟陌生人做生意</text>
+<text x="1380" y="328" font-size="24" fill="#4B5260">讓全世界都能放心合作</text>
+</g>
+</svg>
+<div class="cards3">
+<div class="card3"><p class="card3-title">重複賽局</p><p class="card3-desc">有了紀錄，每一次合作都像「下次還會見面」，背叛的代價變高，合作自然發生</p></div>
+<div class="card3"><p class="card3-title">信用帶來什麼</p><p class="card3-desc">信用好的一方，簽約更快、保證金更低、條款更寬；最後甚至不用簽</p></div>
+<div class="card3"><p class="card3-title">怎麼設計才不會變《黑鏡》</p><p class="card3-desc">分數屬於個人、可以帶走；分情境計算；會隨時間淡化；可以申訴</p></div>
+</div>
+</div>
+<aside>（35 秒）這是我覺得最值得做大的部分：履約信用。人腦大概只能維持 150 個人左右的信任關係，叫鄧巴數。超過這個範圍，人類靠法律和合約跟陌生人做生意。履約信用是下一步：每次合作都留下紀錄，就像重複賽局，每一次都是「下次還會見面」，背叛的代價變高。信用好的一方，簽約更快、保證金更低，最後甚至不用簽。但我不想把它做成《黑鏡》那種被評分支配的社會，所以分數屬於個人、可以帶走、分情境、會淡化、可以申訴。</aside>
+</section>
+
+<section id="bizmodel">
+<p class="eyebrow">09・商業模式</p>
+<h2>先當工具，再當平台</h2>
+<p class="lead">從「這份約怎麼簽」，走到「該跟誰合作」</p>
+<div class="content">
+<div class="biz">
+<div class="biz-card now"><p class="biz-stage">階段一｜工具</p><h3 class="biz-title">幫你審約</h3><p class="biz-desc">包租代管、空間業者先用：起草、審查、到期提醒。沒有別人加入，也已經有用</p><p class="biz-rev">收入：月訂閱</p></div>
+<svg class="biz-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+<div class="biz-card"><p class="biz-stage">階段二｜網絡</p><h3 class="biz-title">累積信用</h3><p class="biz-desc">履約紀錄變成信用；加上金流託管與履約保證，雙方都更放心</p><p class="biz-rev">收入：交易手續費、信用認證</p></div>
+<svg class="biz-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+<div class="biz-card"><p class="biz-stage">階段三｜平台</p><h3 class="biz-title">媒合合作</h3><p class="biz-desc">依履約信用，幫你找到靠得住的夥伴：例如台北的水電行 × 海外的建材廠</p><p class="biz-rev">收入：媒合抽成＋贊助曝光</p></div>
+</div>
+<p class="principle">原則：信用排名不能用錢買。贊助只出現在標示清楚的位置，不影響推薦順序。</p>
+</div>
+<aside>（30 秒）履約信用累積起來之後，契合就不只是工具，而是平台。第一階段是工具：先幫包租代管和空間業者審約，就算沒有別人加入也已經有用，收月訂閱。第二階段是網絡：履約紀錄變成信用，再加上金流託管和履約保證，收交易手續費和認證費。第三階段是平台：依信用幫大家媒合合作，例如台北的水電行找海外的建材廠，收媒合抽成。可以有贊助曝光，但有一個原則：信用排名不能用錢買。這個平台賣的是信任，信任一旦能被收買，平台就沒有價值了。</aside>
+</section>
+
+<section id="roadmap" class="dark">
+<p class="eyebrow">10・短中長期規劃</p>
+<h2>從幫你審約，到合約自己執行</h2>
+<div class="content">
+<div class="stages">
+<div class="stage now"><p class="stage-time">0–3 個月</p><h3 class="stage-title">屋瓦試點</h3><p class="stage-desc">用屋瓦的租約驗證整套流程。目標：審一份約的時間減半</p></div>
+<div class="stage"><p class="stage-time">1–3 年</p><h3 class="stage-title">共創網絡</h3><p class="stage-desc">律師、公會加入條款庫；開始累積每一方的履約信用</p></div>
+<div class="stage"><p class="stage-time">3–5 年</p><h3 class="stage-title">合約自己執行</h3><p class="stage-desc">串接門禁、金流、發票：條款變成會自動執行的程式</p></div>
+<div class="stage"><p class="stage-time">5 年以上</p><h3 class="stage-title">只剩意圖</h3><p class="stage-desc">AI 代理人替你談細節，你只說「想做什麼」。就像叫 Uber，不必跟司機簽約</p></div>
+</div>
+<p class="road-note">每一階段累積的履約資料，都是下一階段的燃料。</p>
+</div>
+<aside>（25 秒）時間軸上，0 到 3 個月用屋瓦的租約試點，目標是審約時間減半。1 到 3 年讓律師、公會加入，開始累積履約信用。3 到 5 年串接門禁、金流、發票，合約自己執行。5 年以上是「只剩意圖」：就像叫 Uber 不必跟司機簽約，你只說想跟誰做什麼，細節由雙方的 AI 代理人談好。</aside>
+</section>
+
+<section id="risk">
+<p class="eyebrow">11・風險與可行性</p>
+<h2>風險、需要的資源，與為什麼是我</h2>
+<div class="content">
+<table class="risk-table">
+<tr><th>風險</th><th>我們的做法</th></tr>
+<tr><td class="q">AI 審錯，誰負責？</td><td>AI 只標風險，最後一定由人決定；高風險條款送律師</td></tr>
+<tr><td class="q">合約機密會外流？</td><td>聯邦學習：原始合約不離開公司，也能一起訓練模型</td></tr>
+<tr><td class="q">法規允許嗎？</td><td>上線前與法遵確認，非律師的服務能做到哪一步</td></tr>
+<tr><td class="q">一開始資料不夠？</td><td>先從條款重複度高的租賃業起步，再由共創夥伴補罕見案例</td></tr>
+</table>
+<div class="asks">
+<div class="ask"><p class="ask-title">100 萬・3 個月怎麼用</p><p class="ask-desc">開發與模型 [__ 萬]｜法遵與律師審閱 [__ 萬]｜屋瓦試點與資料整理 [__ 萬]</p></div>
+<div class="ask"><p class="ask-title">為什麼是我</p><p class="ask-desc">聯邦學習研究（HyFL 期刊論文）・臺科大區塊鏈研究社社長・AWS 生成式 AI 黑客松冠軍</p></div>
+</div>
+</div>
+<aside>（20 秒）風險我想了四個。AI 審錯：AI 只標風險，做決定的是人，高風險條款送律師。機密外流：用聯邦學習。法規：上線前跟法遵確認非律師能做到哪一步。資料不夠：先從條款重複度高的租賃業起步。100 萬我會用在開發、法遵審閱和屋瓦試點。為什麼是我：我在做聯邦學習的研究、是區塊鏈研究社社長，也拿過 AWS 生成式 AI 黑客松冠軍。</aside>
+</section>
+
+<section id="closing" class="brand closing">
+<p class="eyebrow">最後</p>
+<h2 class="close-quote">「頭銜會貶值，你想做什麼才是合作的開始。」</h2>
+<p class="close-src">今天課程裡的一句話</p>
+<p class="close-line">契合要做的，是讓「想做什麼」直接變成合作。</p>
+<p class="close-meta">周伯恩｜謝謝</p>
+<aside>（10 秒）今天課程裡有一句話：「頭銜會貶值，你想做什麼才是合作的開始。」契合要做的，就是讓「想做什麼」直接變成合作。謝謝。</aside>
+</section>
+
+</div>
+<div id="bar"><span id="pg"></span>　← → 換頁｜N 講稿｜F 全螢幕</div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')];let i=0;
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));document.getElementById('pg').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform='translate(-50%,-50%) scale('+k+')';}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);else if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);else if(e.key==='n'||e.key==='N')document.body.classList.toggle('notes');else if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(i+(d<0?1:-1));x0=null;});
+addEventListener('click',e=>{if(e.clientX>innerWidth/2)show(i+1);else show(i-1);});
+show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
